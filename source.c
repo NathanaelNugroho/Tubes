@@ -154,7 +154,7 @@ void deleteAtParent(listParent *L, addressParent resign){
 	free(resign);
 }
 
-addressChild allocateChild(int noProp, string jenis, string alamat, float harga){
+addressChild allocateChild(int noProp, string jenis, string alamat, double harga){
 	addressChild temp;
 	temp=malloc(sizeof(cNode));
 	temp->noProp=noProp;
@@ -236,7 +236,7 @@ void printChild(addressParent p){
 				printf("\n\tNomor Properti: %d",c->noProp);
 				printf("\n\tJenis Properti: %s",c->jenis);
 				printf("\n\tAlamat Properti: %s",c->alamat);
-				printf("\n\tHarga Properti: Rp%.2f",c->harga);
+				printf("\n\tHarga Properti: Rp%.2lf",c->harga);
 			}
 			n++;
 			c=c->nextChild;
@@ -255,7 +255,7 @@ void printChild(addressParent p){
 				printf("\n\tNomor Properti: %d",c->noProp);
 				printf("\n\tJenis Properti: %s",c->jenis);
 				printf("\n\tAlamat Properti: %s",c->alamat);
-				printf("\n\tHarga Properti: Rp%.2f",c->harga);
+				printf("\n\tHarga Properti: Rp%.2lf",c->harga);
 			}
 			n++;
 			c=c->nextChild;
@@ -272,7 +272,7 @@ void printAll(listParent *L){
 		printf("\nNIP: %d",p->NIP);
 		printf("\nNama: %s",p->nama);
 		printf("\nNomor Telepon: %s",p->noTelp);
-		printf("\nTotal Jual: Rp.%.2f",p->totalJual);
+		printf("\nTotal Jual: Rp.%.2lf",p->totalJual);
 		printChild(p);
 		printf("\n\n\n");
 		p=p->nextParent;
