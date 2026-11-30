@@ -12,7 +12,7 @@ typedef struct cNode{
 	int noProp;
 	string jenis;
 	string alamat;
-	float harga;
+	double harga;
 	addressChild nextChild;
 	addressParent parent;
 }cNode;
@@ -43,7 +43,7 @@ void printSales(listParent *L);
 addressParent findMinParent(listParent *L);
 void deleteAtParent(listParent *L, addressParent resign);
 
-addressChild allocateChild(int noProp, string jenis, string alamat, float harga);
+addressChild allocateChild(int noProp, string jenis, string alamat, double harga);
 void insertFirstChild(addressParent p, addressChild c);
 void insertLastChild(listParent *L, addressChild c);
 addressChild findChild(listParent *L, int findC);
