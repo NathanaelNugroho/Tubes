@@ -91,6 +91,69 @@ void printSales(listParent *L){
 	}
 }
 
+addressParent findMinParent(listParent *L){
+	addressParent p = L->first;
+	addressParent minP = NULL;
+	int min = 0;
+
+	while(p != NULL){
+		int n = countChild(p);
+		if(minP == NULL || n < min){
+			minP = p;
+			min = n;
+		}
+		p = p->nextParent;
+	}
+	return minP;
+}
+
+void deleteAtParent(listParent *L, addressParent resign){
+	// kalau resign satu-satunya sales dan masih punya properti, tidak ada penerima
+	if(resign->firstChild != NULL && resign->nextParent == NULL && L->first == resign){
+		printf("\n\t[!] Tidak ada sales lain untuk menerima properti");
+		return;
+	}
+
+	// lepaskan sales dari list lebih dulu, supaya tidak terpilih sebagai penerima
+	if(L->first == resign){
+		L->first = resign->nextParent;
+	}else{
+		addressParent prev = L->first;
+		while(prev->nextParent != resign){
+			prev = prev->nextParent;
+		}
+		prev->nextParent = resign->nextParent;
+	}
+	resign->nextParent = NULL;
+
+	// pindahkan properti satu per satu ke sales dengan properti paling sedikit
+	addressChild c = resign->firstChild;
+	while(c != NULL){
+		addressChild next = c->nextChild;      // simpan sebelum diputus
+		addressParent target = findMinParent(L);
+
+		c->nextChild = NULL;                   // c akan jadi node terakhir
+		c->parent = target;
+
+		if(target->firstChild == NULL){
+			target->firstChild = c;
+		}else{
+			addressChild last = target->firstChild;
+			while(last->nextChild != NULL){
+				last = last->nextChild;
+			}
+			last->nextChild = c;
+		}
+
+		printf("\n\t[~] Properti %d dialihkan ke sales %s", c->noProp, target->nama);
+		c = next;
+	}
+	resign->firstChild = NULL;
+
+	printf("\n\t[-] Sales %s berhasil dihapus", resign->nama);
+	free(resign);
+}
+
 addressChild allocateChild(int noProp, string jenis, string alamat, float harga){
 	addressChild temp;
 	temp=malloc(sizeof(cNode));
