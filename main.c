@@ -66,6 +66,12 @@ int main(int argc, char *argv[]) {
 			}
 			
 			case 4:{
+				if(isEmpty(&L)){
+					printf("\n\t[!] Tidak Ada Sales");
+				}else{
+					printf("\nMasukkan NIP Sales yang ingin resign: ");scanf("%d",&findP);
+					deleteAtParent(&L,findParent(&L,findP));
+				}
 				break;
 			}
 			
