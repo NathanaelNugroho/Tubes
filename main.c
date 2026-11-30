@@ -28,9 +28,13 @@ int main(int argc, char *argv[]) {
 				system("cls");
 				printf("\t[Kontrak Sales]");
 				printf("\n\nMasukkan NIP: ");scanf("%d",&NIP);
-				printf("Masukkan Nama: ");fflush(stdin);gets(nama);
-				printf("Masukkan Nomor Telepon: ");fflush(stdin);gets(noTelp);
-				insertLastParent(&L,allocateParent(NIP,nama,noTelp));
+				if(findParent(&L,NIP)!=NULL){
+					printf("\n\t[!] NIP Sudah Terdaftar");
+				}else{
+					printf("Masukkan Nama: ");fflush(stdin);gets(nama);
+					printf("Masukkan Nomor Telepon: ");fflush(stdin);gets(noTelp);
+					insertLastParent(&L,allocateParent(NIP,nama,noTelp));
+				}
 				break;
 			}
 			
@@ -41,10 +45,18 @@ int main(int argc, char *argv[]) {
 					system("cls");
 					printf("\t[Input Properti]");
 					printf("\n\nMasukkan nomor properti: ");scanf("%d",&noProp);
-					printf("Masukkan jenis properti (tanah/rumah): ");fflush(stdin);gets(jenis);
-					printf("Masukkan alamat properti: ");fflush(stdin);gets(alamat);
-					printf("Masukkan harga properti: ");scanf("%f",&harga);
-					insertLastChild(&L,allocateChild(noProp,jenis,alamat,harga));
+					if(findChild(&L,noProp)!=NULL){
+						printf("\n\t[!] Nomor Properti Sudah Terdaftar");
+					}else{
+						// [BARU] ulangi input sampai jenisnya tanah atau rumah
+						do{
+							printf("Masukkan jenis properti (tanah/rumah): ");fflush(stdin);gets(jenis);
+						}while(strcmpi(jenis,"tanah")!=0 && strcmpi(jenis,"rumah")!=0);
+						printf("Masukkan alamat properti: ");fflush(stdin);gets(alamat);
+						// [EDIT] %f -> %lf karena harga sekarang double
+						printf("Masukkan harga properti: ");scanf("%lf",&harga);
+						insertLastChild(&L,allocateChild(noProp,jenis,alamat,harga));
+					}
 				}
 				break;
 			}
