@@ -1,0 +1,52 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <conio.h>
+
+typedef char string[255];
+
+typedef struct cNode* addressChild;
+typedef struct pNode* addressParent;
+
+typedef struct cNode{
+	int noProp;
+	string jenis;
+	string alamat;
+	float harga;
+	addressChild nextChild;
+	addressParent parent;
+}cNode;
+
+typedef struct pNode{
+	int NIP;
+	string nama;
+	string noTelp;
+	float totalJual;
+	addressParent nextParent;
+	addressChild firstChild;
+}pNode;
+
+typedef struct{
+	addressParent first;
+}listParent;
+
+void createList(listParent *L);
+int isEmpty(listParent *L);
+int isEmptyProp(listParent *L);
+
+addressParent allocateParent(int NIP, string Nama, string noTelp);
+void insertFirstParent(listParent *L, addressParent p);
+void insertLastParent(listParent *L, addressParent p);
+int countChild(addressParent p);
+addressParent findParent(listParent *L, int findP);
+void printSales(listParent *L);
+
+addressChild allocateChild(int noProp, string jenis, string alamat, float harga);
+void insertFirstChild(addressParent p, addressChild c);
+void insertLastChild(listParent *L, addressChild c);
+addressChild findChild(listParent *L, int findC);
+void printChild(addressParent p);
+
+void printAll(listParent *L);
+
+void countProp(listParent *L);
