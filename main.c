@@ -6,7 +6,7 @@ int main(int argc, char *argv[]) {
 	listParent L;
 	int menu=-1,NIP,noProp,findP,findC;
 	string nama,noTelp,jenis,alamat;
-	float harga;
+	double harga;
 	
 	createList(&L);
 	
