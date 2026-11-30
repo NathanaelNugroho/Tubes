@@ -40,13 +40,15 @@ void insertLastParent(listParent *L, addressParent p);
 int countChild(addressParent p);
 addressParent findParent(listParent *L, int findP);
 void printSales(listParent *L);
+addressParent findMinParent(listParent *L);
+void deleteAtParent(listParent *L, addressParent resign);
 
 addressChild allocateChild(int noProp, string jenis, string alamat, float harga);
 void insertFirstChild(addressParent p, addressChild c);
 void insertLastChild(listParent *L, addressChild c);
 addressChild findChild(listParent *L, int findC);
 void printChild(addressParent p);
-
 void printAll(listParent *L);
+void deleteAtChild(listParent *L, int findC);
 
 void countProp(listParent *L);
