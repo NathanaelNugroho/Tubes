@@ -21,7 +21,7 @@ typedef struct pNode{
 	int NIP;
 	string nama;
 	string noTelp;
-	float totalJual;
+	double totalJual;
 	addressParent nextParent;
 	addressChild firstChild;
 }pNode;
