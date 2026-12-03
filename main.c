@@ -53,6 +53,7 @@ int main(int argc, char *argv[]) {
 							printf("Masukkan jenis properti (tanah/rumah): ");fflush(stdin);gets(jenis);
 						}while(strcmpi(jenis,"tanah")!=0 && strcmpi(jenis,"rumah")!=0);
 						printf("Masukkan alamat properti: ");fflush(stdin);gets(alamat);
+
 						// [EDIT] %f -> %lf karena harga sekarang double
 						printf("Masukkan harga properti: ");scanf("%lf",&harga);
 						insertLastChild(&L,allocateChild(noProp,jenis,alamat,harga));
@@ -119,11 +120,17 @@ int main(int argc, char *argv[]) {
 				break;
 			}
 			
-			case 0:{
+				case 0:{
+				printf("Keluar dari program....\n");
+				printf("[Graciano Marcel Christianto	|| 250713186]\n");
+				printf("[Nathanael Setyo Adi Nugroho	|| 250713277]\n");
+				printf("[Dionisius Oktavianus Aldo		|| 250713324]\n");
+				printf("[Parardhya Grhasecntia Buty Jayawardhana || 250713348]\n");
 				break;
 			}
 			
 			default:{
+				printf("\n\tMenu tidak tersedia.");
 				break;
 			}
 		}
