@@ -32,7 +32,8 @@ typedef struct{
 
 void createList(listParent *L);
 int isEmpty(listParent *L);
-int isEmptyProp(listParent *L);
+int hasProperty(listParent *L);      // 1 jika minimal satu sales memegang properti
+int isBlank(const char *s);          // 1 jika kosong / hanya spasi
 
 addressParent allocateParent(int NIP, string Nama, string noTelp);
 void insertFirstParent(listParent *L, addressParent p);
@@ -45,10 +46,11 @@ void deleteAtParent(listParent *L, addressParent resign);
 
 addressChild allocateChild(int noProp, string jenis, string alamat, double harga);
 void insertFirstChild(addressParent p, addressChild c);
+void tambahChild(addressParent p, addressChild c);
 void insertLastChild(listParent *L, addressChild c);
 addressChild findChild(listParent *L, int findC);
+void printChildrenOfType(addressParent p, string jenis, string label);
 void printChild(addressParent p);
-void printAll(listParent *L);
 void deleteAtChild(listParent *L, int findC);
 
 void countProp(listParent *L);

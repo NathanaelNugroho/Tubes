@@ -8,17 +8,22 @@ int isEmpty(listParent *L){
 	return L->first==NULL;
 }
 
-int isEmptyProp(listParent *L){
+int hasProperty(listParent *L){
 	addressParent p=L->first;
-	addressChild c;
-	int count=0;
 	
 	while(p!=NULL){
-		c=p->firstChild;
-		if(c!=NULL) count++;
+		if(p->firstChild!=NULL) return 1;
 		p=p->nextParent;
 	}
-	return count;
+	return 0;
+}
+
+int isBlank(const char *s){
+	while(*s!='\0'){
+		if(!isspace((unsigned char)*s)) return 0;
+		s++;
+	}
+	return 1;
 }
 
 addressParent allocateParent(int NIP, string nama, string noTelp){
@@ -37,7 +42,6 @@ addressParent allocateParent(int NIP, string nama, string noTelp){
 void insertFirstParent(listParent *L, addressParent p){
 	p->nextParent=L->first;
 	L->first=p;
-	printf("\n\t[+] Sales Berhasil ditambahkan");
 }
 
 void insertLastParent(listParent *L, addressParent p){
@@ -50,22 +54,22 @@ void insertLastParent(listParent *L, addressParent p){
 			last=last->nextParent;
 		}
 		last->nextParent=p;
-		printf("\n\t[+] Sales Berhasil ditambahkan");
 	}
+	printf("\n\t[+] Sales Berhasil ditambahkan");
 }
 
 int countChild(addressParent p){
-    int n = 0;
-    addressChild c = p->firstChild;
-    while(c != NULL){
-        n++;
-        c = c->nextChild;
-    }
-    return n;
+	int n = 0;
+	addressChild c = p->firstChild;
+	while(c != NULL){
+		n++;
+		c = c->nextChild;
+	}
+	return n;
 }
 
 addressParent findParent(listParent *L, int findP){
-	addressParent  p=L->first;
+	addressParent p=L->first;
 	
 	while(p!=NULL){
 		if(p->NIP==findP){
@@ -84,7 +88,7 @@ void printSales(listParent *L){
 		printf("\nNIP: %d",p->NIP);
 		printf("\nNama: %s",p->nama);
 		printf("\nNomor Telepon: %s",p->noTelp);
-		printf("\nTotal Jual: Rp.%.2f",p->totalJual);
+		printf("\nTotal Jual: Rp%.2f",p->totalJual);
 		printf("\n\n");
 		p=p->nextParent;
 		n++;
@@ -132,19 +136,7 @@ void deleteAtParent(listParent *L, addressParent resign){
 		addressChild next = c->nextChild;      // simpan sebelum diputus
 		addressParent target = findMinParent(L);
 
-		c->nextChild = NULL;                   // c akan jadi node terakhir
-		c->parent = target;
-
-		if(target->firstChild == NULL){
-			target->firstChild = c;
-		}else{
-			addressChild last = target->firstChild;
-			while(last->nextChild != NULL){
-				last = last->nextChild;
-			}
-			last->nextChild = c;
-		}
-
+		tambahChild(target, c);
 		printf("\n\t[~] Properti %d dialihkan ke sales %s", c->noProp, target->nama);
 		c = next;
 	}
@@ -170,39 +162,31 @@ void insertFirstChild(addressParent p, addressChild c){
 	c->nextChild=p->firstChild;
 	c->parent=p;
 	p->firstChild=c;
-	printf("\n\t[+] Properti Berhasil ditambahkan");
-	printf("\n\t[+] Properti akan diurus oleh sales %s", p->nama);	
 }
 
-void insertLastChild(listParent *L, addressChild c){
-	int min = 0;
-	addressParent p;
-	addressParent insert = NULL;
-	p=L->first;
-	while(p!=NULL){
-		int n = countChild(p);
-		if(insert==NULL || n<min){
-			insert=p;
-			min=n;
-		}
-		p=p->nextParent;
-	}
-	
-	if(insert==NULL) insert=L->first;
-	
-	if(insert->firstChild==NULL){
-		insertFirstChild(insert,c);
+// sisipkan c sebagai properti terakhir milik p
+void tambahChild(addressParent p, addressChild c){
+	if(p->firstChild==NULL){
+		insertFirstChild(p,c);
 	}else{
-		addressChild last;
-		last = insert->firstChild;
+		addressChild last=p->firstChild;
 		while(last->nextChild!=NULL){
 			last=last->nextChild;
 		}
 		last->nextChild=c;
-		c->parent=insert;
-		printf("\n\t[+] Properti Berhasil ditambahkan");
-		printf("\n\t[+] Properti akan diurus oleh sales %s", insert->nama);
+		c->nextChild=NULL;
+		c->parent=p;
 	}
+}
+
+void insertLastChild(listParent *L, addressChild c){
+	addressParent insert = findMinParent(L);
+	
+	if(insert==NULL) insert=L->first;
+	
+	tambahChild(insert,c);
+	printf("\n\t[+] Properti Berhasil ditambahkan");
+	printf("\n\t[+] Properti akan diurus oleh sales %s", insert->nama);
 }
 
 addressChild findChild(listParent *L, int findC){
@@ -222,61 +206,31 @@ addressChild findChild(listParent *L, int findC){
 	return NULL;
 }
 
-void printChild(addressParent p){
+// cetak semua properti milik p yang berjenis 'jenis'; penomoran hanya menghitung yang cocok
+void printChildrenOfType(addressParent p, string jenis, string label){
 	addressChild c=p->firstChild;
-	int n=1;
+	int n=0;
 	
-	printf("\n\n\t[PROPERTI RUMAH SALES '%s']",p->nama);
-	if(c==NULL){
-		printf("\n\t-");
-	}else{
-		while(c!=NULL){
-			if(strcmpi(c->jenis,"rumah")==0){
-				printf("\n\t[Properti - %d]", n);
-				printf("\n\tNomor Properti: %d",c->noProp);
-				printf("\n\tJenis Properti: %s",c->jenis);
-				printf("\n\tAlamat Properti: %s",c->alamat);
-				printf("\n\tHarga Properti: Rp%.2lf",c->harga);
-			}
+	printf("\n\n\t[PROPERTI %s SALES '%s']",label,p->nama);
+	while(c!=NULL){
+		if(strcmpi(c->jenis,jenis)==0){
 			n++;
-			c=c->nextChild;
+			printf("\n\t[Properti - %d]", n);
+			printf("\n\tNomor Properti: %d",c->noProp);
+			printf("\n\tJenis Properti: %s",c->jenis);
+			printf("\n\tAlamat Properti: %s",c->alamat);
+			printf("\n\tHarga Properti: Rp%.2f",c->harga);
 		}
+		c=c->nextChild;
 	}
-	
-	c=p->firstChild;
-	n=1;
-	printf("\n\n\t[PROPERTI TANAH SALES '%s']",p->nama);
-	if(c==NULL){
+	if(n==0){
 		printf("\n\t-");
-	}else{
-		while(c!=NULL){
-			if(strcmpi(c->jenis,"tanah")==0){
-				printf("\n\t[Properti - %d]", n);
-				printf("\n\tNomor Properti: %d",c->noProp);
-				printf("\n\tJenis Properti: %s",c->jenis);
-				printf("\n\tAlamat Properti: %s",c->alamat);
-				printf("\n\tHarga Properti: Rp%.2lf",c->harga);
-			}
-			n++;
-			c=c->nextChild;
-		}
 	}
 }
 
-void printAll(listParent *L){
-	addressParent p=L->first;
-	int n=1;
-	
-	while(p!=NULL){
-		printf("\n[Sales - %d]",n);
-		printf("\nNIP: %d",p->NIP);
-		printf("\nNama: %s",p->nama);
-		printf("\nNomor Telepon: %s",p->noTelp);
-		printf("\nTotal Jual: Rp.%.2lf",p->totalJual);
-		printChild(p);
-		printf("\n\n\n");
-		p=p->nextParent;
-	}
+void printChild(addressParent p){
+	printChildrenOfType(p,"rumah","RUMAH");
+	printChildrenOfType(p,"tanah","TANAH");
 }
 
 void deleteAtChild(listParent *L, int findC){
@@ -313,13 +267,13 @@ void countProp(listParent *L){
 		while(c!=NULL){
 			if(strcmpi(c->jenis,"rumah")==0){
 				countRumah++;
-			}else{
+			}else if(strcmpi(c->jenis,"tanah")==0){
 				countTanah++;
 			}
 			c=c->nextChild;
 		}
 		p=p->nextParent;
 	}
-	printf("\nJumah Properti Rumah: %d", countRumah);
-	printf("\nJumah Properti Tanah: %d", countTanah);
+	printf("\nJumlah Properti Rumah: %d", countRumah);
+	printf("\nJumlah Properti Tanah: %d", countTanah);
 }
