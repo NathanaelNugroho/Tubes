@@ -1,6 +1,6 @@
 #include "header.h"
 
-int main(void) {
+int main() {
 	addressParent p;
 	listParent L;
 	int menu=-1,NIP,noProp,findP,findC;
