@@ -33,6 +33,7 @@ typedef struct{
 void createList(listParent *L);
 int isEmpty(listParent *L);
 int hasProperty(listParent *L);      // 1 jika minimal satu sales memegang properti
+int isBlank(const char *s);          // 1 jika kosong / hanya spasi
 
 addressParent allocateParent(int NIP, string Nama, string noTelp);
 void insertFirstParent(listParent *L, addressParent p);

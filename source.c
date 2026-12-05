@@ -18,6 +18,14 @@ int hasProperty(listParent *L){
 	return 0;
 }
 
+int isBlank(const char *s){
+	while(*s!='\0'){
+		if(!isspace((unsigned char)*s)) return 0;
+		s++;
+	}
+	return 1;
+}
+
 addressParent allocateParent(int NIP, string nama, string noTelp){
 	addressParent temp;
 	temp=malloc(sizeof(pNode));
